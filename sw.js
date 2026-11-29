@@ -3,7 +3,7 @@
  * Caches the app shell and the last fetched 7-day advisory for offline use.
  */
 
-const SHELL_CACHE = 'kisanmitra-shell-v8';
+const SHELL_CACHE = 'kisanmitra-shell-v9';
 const ADVISORY_CACHE = 'kisanmitra-advisory-v1';
 const ADVISORY_SNAPSHOT_URL = './__cached_advisory__.json';
 

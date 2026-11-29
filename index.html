@@ -16,7 +16,7 @@
 </head>
 <body>
 
-  <a href="#advisory-form" class="skip-link">Skip to live advisory</a>
+  <a href="#demo" class="skip-link" data-page-link="demo">Skip to live advisory</a>
 
   <!-- Offline banner -->
   <div id="offline-banner" class="banner banner-offline" role="status" aria-live="polite" hidden>
@@ -26,7 +26,7 @@
   <!-- Site Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#hero" class="brand-logo-link" aria-label="KisanMitra home">
+      <a href="#home" class="brand-logo-link" data-page-link="home" aria-label="KisanMitra home">
         <img src="./assets/icon-192.png" alt="KisanMitra logo" class="brand-mark">
         <div class="brand-text-wrap">
           <span class="brand-name-text">KisanMitra</span>
@@ -34,397 +34,494 @@
         </div>
       </a>
 
-      <nav class="sticky-nav" aria-label="Primary sections">
+      <nav class="sticky-nav" aria-label="Website compartments">
         <div class="nav-scroll">
-          <a href="#hero" class="nav-pill nav-pill-accent">Home</a>
-          <a href="#problem" class="nav-pill">Problem</a>
-          <a href="#solution" class="nav-pill">Solution</a>
-          <a href="#features" class="nav-pill">Features</a>
-          <a href="#demo" class="nav-pill nav-pill-demo">Live Demo</a>
-          <a href="#comparison" class="nav-pill">Compare</a>
-          <a href="#impact" class="nav-pill">Impact</a>
+          <a href="#home" class="nav-pill active" data-page-link="home">Home</a>
+          <a href="#demo" class="nav-pill nav-pill-demo" data-page-link="demo">Live Demo</a>
+          <a href="#problem" class="nav-pill" data-page-link="problem">Problem</a>
+          <a href="#solution" class="nav-pill" data-page-link="solution">Solution</a>
+          <a href="#features" class="nav-pill" data-page-link="features">Features</a>
+          <a href="#comparison" class="nav-pill" data-page-link="comparison">Compare</a>
+          <a href="#impact" class="nav-pill" data-page-link="impact">Impact</a>
         </div>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main class="page-stage">
 
-    <!-- ========== COMPARTMENT 1: HERO ========== -->
-    <section id="hero" class="band band-hero reveal-on-scroll">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-badges">
-            <span class="badge badge-lime">Offline-First PWA</span>
-            <span class="badge badge-glass">EN • हिन्दी • मराठी</span>
-          </div>
-          <h1 class="hero-title">KisanMitra</h1>
-          <p class="hero-subtitle">
-            Localized climate and crop decision support for smallholder farmers. Turn hyperlocal weather &amp; soil moisture into clear <strong>Go / Caution / Wait</strong> action cards.
-          </p>
-          <div class="hero-cta-row">
-            <a href="#demo" class="btn btn-lime">Try Live Demo</a>
-            <button type="button" id="hero-install-btn" class="btn btn-glass">Install App</button>
-          </div>
-          <div class="hero-meta-row">
-            <div class="team-chip">
-              <span class="team-label">Created by</span>
-              <span class="team-value">Niraj Bhosle</span>
+    <!-- ========== COMPARTMENT 1: HOME ========== -->
+    <section id="home" class="page-compartment is-active" data-page="home">
+      <div class="band band-hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badges">
+              <span class="badge badge-lime">Offline-First PWA</span>
+              <span class="badge badge-glass">EN • हिन्दी • मराठी</span>
             </div>
-            <div class="team-chip">
-              <span class="team-label">Privacy</span>
-              <span class="team-value">Zero GPS • PIN Lookup Only</span>
+            <h1 class="hero-title">KisanMitra</h1>
+            <p class="hero-subtitle">
+              Localized climate and crop decision support for smallholder farmers. Turn hyperlocal weather &amp; soil moisture into clear <strong>Go / Caution / Wait</strong> action cards.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#demo" class="btn btn-lime" data-page-link="demo">Open Live Demo</a>
+              <button type="button" id="hero-install-btn" class="btn btn-glass">Install App</button>
             </div>
-          </div>
-        </div>
-
-        <aside class="hero-preview-card" aria-label="Product overview">
-          <div class="preview-header">
-            <span class="preview-dot dot-green"></span>
-            <span class="preview-dot dot-amber"></span>
-            <span class="preview-dot dot-red"></span>
-            <span class="preview-title">72h Micro-Decision Engine</span>
-          </div>
-          <ul class="preview-list">
-            <li class="preview-item">
-              <span class="preview-tag tag-green">GO</span>
-              <div>
-                <strong>Spray &amp; Irrigation</strong>
-                <p>48-hour rain washout &amp; wind drift protection</p>
+            <div class="hero-meta-row">
+              <div class="team-chip">
+                <span class="team-label">Created by</span>
+                <span class="team-value">Niraj Bhosle</span>
               </div>
-            </li>
-            <li class="preview-item">
-              <span class="preview-tag tag-amber">SOIL</span>
-              <div>
-                <strong>Smart Sowing</strong>
-                <p>Top-soil moisture matched to germination</p>
+              <div class="team-chip">
+                <span class="team-label">Privacy</span>
+                <span class="team-value">Zero GPS • PIN Lookup Only</span>
               </div>
-            </li>
-            <li class="preview-item">
-              <span class="preview-tag tag-red">ALERT</span>
-              <div>
-                <strong>Harvest Timing</strong>
-                <p>72-hour heatwave, hail &amp; storm warnings</p>
-              </div>
-            </li>
-          </ul>
-          <p class="preview-footnote">Works in English, हिन्दी &amp; मराठी — even offline.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ========== COMPARTMENT 2: PROBLEM STATEMENT ========== -->
-    <section id="problem" class="band band-problem reveal-on-scroll">
-      <div class="container">
-        <div class="section-heading-wrap">
-          <span class="section-tag tag-blue">01 • The Problem</span>
-          <h2 class="section-title">District forecasts miss village microclimates</h2>
-          <p class="section-lead">Generic weather apps show raw numbers instead of clear farm actions, costing smallholder farmers inputs and yield.</p>
-        </div>
-
-        <div class="problem-layout">
-          <div class="problem-points">
-            <article class="point-card">
-              <div class="num-circle num-blue">1</div>
-              <div>
-                <h3>Raw Data Overload</h3>
-                <p>Rain percentages and complex charts do not tell a farmer whether to spray, sow, or harvest today.</p>
-              </div>
-            </article>
-            <article class="point-card">
-              <div class="num-circle num-blue">2</div>
-              <div>
-                <h3>Costly Timing Errors</h3>
-                <p>Unpredicted rain washes away fresh pesticide sprays, while dry or waterlogged soil ruins seed germination.</p>
-              </div>
-            </article>
-            <article class="point-card">
-              <div class="num-circle num-blue">3</div>
-              <div>
-                <h3>Connectivity Gaps</h3>
-                <p>Heavy apps fail on patchy 2G/3G rural networks when farmers are actually standing in their fields.</p>
-              </div>
-            </article>
-
-            <div class="stat-highlight-card">
-              <div class="big-stat-number">₹1,500</div>
-              <p class="big-stat-caption">Average input loss per acre from a single unpredicted rain washout</p>
             </div>
           </div>
 
-          <figure class="photo-card">
-            <img src="./assets/farm.png" alt="Indian smallholder farm field at sunrise with green crops" class="farm-photo">
-            <figcaption class="photo-caption">Smallholder farms need village-level, action-first guidance before every spray, sowing, and harvest.</figcaption>
-          </figure>
+          <aside class="hero-preview-card" aria-label="Product overview">
+            <div class="preview-header">
+              <span class="preview-dot dot-green"></span>
+              <span class="preview-dot dot-amber"></span>
+              <span class="preview-dot dot-red"></span>
+              <span class="preview-title">72h Micro-Decision Engine</span>
+            </div>
+            <ul class="preview-list">
+              <li class="preview-item">
+                <span class="preview-tag tag-green">GO</span>
+                <div>
+                  <strong>Spray &amp; Irrigation</strong>
+                  <p>48-hour rain washout &amp; wind drift protection</p>
+                </div>
+              </li>
+              <li class="preview-item">
+                <span class="preview-tag tag-amber">SOIL</span>
+                <div>
+                  <strong>Smart Sowing</strong>
+                  <p>Top-soil moisture matched to germination</p>
+                </div>
+              </li>
+              <li class="preview-item">
+                <span class="preview-tag tag-red">ALERT</span>
+                <div>
+                  <strong>Harvest Timing</strong>
+                  <p>72-hour heatwave, hail &amp; storm warnings</p>
+                </div>
+              </li>
+            </ul>
+            <p class="preview-footnote">Works in English, हिन्दी &amp; मराठी — even offline.</p>
+          </aside>
         </div>
       </div>
-    </section>
 
-    <!-- ========== COMPARTMENT 3: OUR SOLUTION ========== -->
-    <section id="solution" class="band band-solution reveal-on-scroll">
-      <div class="container">
-        <div class="section-heading-wrap section-heading-center">
-          <span class="section-tag tag-lime">02 • Our Solution</span>
-          <h2 class="section-title">Actionable Micro-Decisions</h2>
-          <p class="section-lead">Instead of raw meteorological numbers, KisanMitra evaluates 72 hours of hyperlocal data into three simple farm decisions.</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card solution-card accent-top-blue">
-            <div class="card-header-row">
-              <div class="num-circle num-blue" aria-hidden="true">🌧️</div>
-              <h3>Spray &amp; Irrigation</h3>
-            </div>
-            <p>Checks 48-hour rainfall totals, rain probability, and wind gusts to prevent pesticide washout and spray drift.</p>
-          </article>
-
-          <article class="card solution-card accent-top-lime">
-            <div class="card-header-row">
-              <div class="num-circle num-lime" aria-hidden="true">🌱</div>
-              <h3>Smart Sowing</h3>
-            </div>
-            <p>Reads live 0–1 cm top-soil moisture and 24-hour rain risk so seeds are sown in optimal germination conditions.</p>
-          </article>
-
-          <article class="card solution-card accent-top-amber">
-            <div class="card-header-row">
-              <div class="num-circle num-amber" aria-hidden="true">🌾</div>
-              <h3>Harvest Timing</h3>
-            </div>
-            <p>Scans 72-hour heatwave thresholds, thunderstorm/hail WMO codes, and heavy rain so cut grain stays safe.</p>
-          </article>
+      <!-- Home Compartment Directory -->
+      <div class="band band-directory">
+        <div class="container">
+          <div class="section-heading-wrap">
+            <span class="section-tag tag-blue">Explore KisanMitra</span>
+            <h2 class="section-title">Jump to any compartment</h2>
+            <p class="section-lead">Each section is organized into its own dedicated view.</p>
+          </div>
+          <div class="directory-grid">
+            <a href="#demo" class="card dir-card dir-demo" data-page-link="demo">
+              <span class="dir-kicker">Interactive Tool</span>
+              <h3>Live Advisory Demo</h3>
+              <p>Check 48h spray, sowing &amp; 72h harvest cards for any Indian PIN code.</p>
+            </a>
+            <a href="#problem" class="card dir-card dir-problem" data-page-link="problem">
+              <span class="dir-kicker">01 • Context</span>
+              <h3>The Farm Problem</h3>
+              <p>Why district forecasts fail villages and cost ₹1,500/acre per washout.</p>
+            </a>
+            <a href="#solution" class="card dir-card dir-solution" data-page-link="solution">
+              <span class="dir-kicker">02 • Approach</span>
+              <h3>Actionable Solution</h3>
+              <p>How hyperlocal thresholds turn weather into Go / Caution / Wait.</p>
+            </a>
+            <a href="#features" class="card dir-card dir-features" data-page-link="features">
+              <span class="dir-kicker">03 • Capabilities</span>
+              <h3>Key Features</h3>
+              <p>Offline-first PWA, 3 text languages, SMS/WhatsApp &amp; zero tracking.</p>
+            </a>
+            <a href="#comparison" class="card dir-card dir-compare" data-page-link="comparison">
+              <span class="dir-kicker">04 • Benchmark</span>
+              <h3>Before vs After</h3>
+              <p>How KisanMitra compares against standard weather apps.</p>
+            </a>
+            <a href="#impact" class="card dir-card dir-impact" data-page-link="impact">
+              <span class="dir-kicker">05 • Outcomes</span>
+              <h3>Real Farm Impact</h3>
+              <p>Measured spray savings, water conservation &amp; tech stack.</p>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== COMPARTMENT 4: KEY FEATURES ========== -->
-    <section id="features" class="band band-features reveal-on-scroll">
-      <div class="container">
-        <div class="section-heading-wrap">
-          <span class="section-tag tag-emerald">03 • Key Features</span>
-          <h2 class="section-title">Built for rural reliability</h2>
-          <p class="section-lead">Lightweight, multilingual, and designed to work even without active mobile data.</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="card feature-card">
-            <div class="card-header-row">
-              <div class="num-circle num-blue" aria-hidden="true">⚡</div>
-              <h3>Offline-First PWA</h3>
-            </div>
-            <p>Caches the app shell and your latest 7-day forecast locally so advisories open without internet.</p>
-          </article>
-
-          <article class="card feature-card">
-            <div class="card-header-row">
-              <div class="num-circle num-lime" aria-hidden="true">🌐</div>
-              <h3>3 Text Languages</h3>
-            </div>
-            <p>Instant one-tap text switching between English, हिन्दी (Hindi), and मराठी (Marathi).</p>
-          </article>
-
-          <article class="card feature-card">
-            <div class="card-header-row">
-              <div class="num-circle num-blue" aria-hidden="true">📲</div>
-              <h3>SMS &amp; WhatsApp</h3>
-            </div>
-            <p>Exports a compact plain-text advisory you can forward to family or basic feature phones.</p>
-          </article>
-
-          <article class="card feature-card">
-            <div class="card-header-row">
-              <div class="num-circle num-lime" aria-hidden="true">🔒</div>
-              <h3>Privacy by Design</h3>
-            </div>
-            <p>Zero GPS tracking, zero Aadhaar, and zero personal data stored. Lookup uses only your PIN or village name.</p>
-          </article>
+    <!-- ========== COMPARTMENT 2: LIVE DEMO ========== -->
+    <section id="demo" class="page-compartment" data-page="demo" hidden>
+      <div class="compartment-banner banner-theme-demo">
+        <div class="container">
+          <span class="section-tag tag-lime">Interactive Workspace</span>
+          <h1 class="compartment-title">Hyperlocal Farm Advisory Demo</h1>
+          <p class="compartment-lead">Enter any Indian 6-digit PIN code or village name to run live Open-Meteo weather &amp; soil rules.</p>
         </div>
       </div>
-    </section>
 
-    <!-- ========== COMPARTMENT 5: LIVE DEMO ========== -->
-    <section id="demo" class="band band-demo reveal-on-scroll">
-      <div class="container">
-        <div class="section-heading-wrap section-heading-light">
-          <span class="section-tag tag-lime">04 • Live Demo</span>
-          <h2 class="section-title">Get your hyperlocal farm advisory</h2>
-          <p class="section-lead">Enter any Indian 6-digit PIN code or village name to run live Open-Meteo weather &amp; soil rules.</p>
-        </div>
+      <div class="band band-demo-body">
+        <div class="container">
+          <ol class="flow-steps" aria-label="How the demo works">
+            <li class="flow-step"><span class="flow-num">1</span> Village / PIN Code</li>
+            <li class="flow-step"><span class="flow-num">2</span> Live Soil &amp; Weather</li>
+            <li class="flow-step"><span class="flow-num">3</span> Color Action Cards</li>
+            <li class="flow-step"><span class="flow-num">4</span> Offline &amp; SMS Sync</li>
+          </ol>
 
-        <!-- 4-step flow strip -->
-        <ol class="flow-steps" aria-label="How the demo works">
-          <li class="flow-step"><span class="flow-num">1</span> Village / PIN Code</li>
-          <li class="flow-step"><span class="flow-num">2</span> Live Soil &amp; Weather</li>
-          <li class="flow-step"><span class="flow-num">3</span> Color Action Cards</li>
-          <li class="flow-step"><span class="flow-num">4</span> Offline &amp; SMS Sync</li>
-        </ol>
+          <div class="card demo-panel">
+            <div id="demo-status" class="banner banner-info" role="status" aria-live="polite" hidden></div>
 
-        <div class="card demo-panel">
-          <!-- Demo status banner -->
-          <div id="demo-status" class="banner banner-info" role="status" aria-live="polite" hidden></div>
-
-          <form id="advisory-form" class="lookup-form">
-            <div class="input-row">
-              <div class="input-field-wrap">
-                <label for="location-input" class="input-label">Village name or 6-digit Indian PIN code</label>
-                <input
-                  type="text"
-                  id="location-input"
-                  placeholder="e.g. 412108 or Shirur"
-                  autocomplete="off"
-                  required
-                >
-              </div>
-              <button type="submit" id="fetch-advisory-btn" class="btn btn-primary">Get Advisory</button>
-            </div>
-
-            <div class="controls-bar">
-              <div class="quick-samples">
-                <span class="sample-label">Quick pick:</span>
-                <button type="button" class="sample-chip" data-query="412108">Mulshi (412108)</button>
-                <button type="button" class="sample-chip" data-query="411001">Pune (411001)</button>
-                <button type="button" class="sample-chip" data-query="422001">Nashik (422001)</button>
-                <button type="button" class="sample-chip" data-query="440001">Nagpur (440001)</button>
+            <form id="advisory-form" class="lookup-form">
+              <div class="input-row">
+                <div class="input-field-wrap">
+                  <label for="location-input" class="input-label">Village name or 6-digit Indian PIN code</label>
+                  <input
+                    type="text"
+                    id="location-input"
+                    placeholder="e.g. 412108 or Shirur"
+                    autocomplete="off"
+                    required
+                  >
+                </div>
+                <button type="submit" id="fetch-advisory-btn" class="btn btn-primary">Get Advisory</button>
               </div>
 
-              <div class="lang-toggle-wrap">
-                <span class="sample-label">Language:</span>
-                <div class="lang-toggle" role="group" aria-label="Choose advisory text language">
-                  <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
-                  <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
-                  <button type="button" class="lang-btn" data-lang="mr" aria-pressed="false">मराठी</button>
+              <div class="controls-bar">
+                <div class="quick-samples">
+                  <span class="sample-label">Quick pick:</span>
+                  <button type="button" class="sample-chip" data-query="412108">Mulshi (412108)</button>
+                  <button type="button" class="sample-chip" data-query="411001">Pune (411001)</button>
+                  <button type="button" class="sample-chip" data-query="422001">Nashik (422001)</button>
+                  <button type="button" class="sample-chip" data-query="440001">Nagpur (440001)</button>
+                </div>
+
+                <div class="lang-toggle-wrap">
+                  <span class="sample-label">Language:</span>
+                  <div class="lang-toggle" role="group" aria-label="Choose advisory text language">
+                    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+                    <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+                    <button type="button" class="lang-btn" data-lang="mr" aria-pressed="false">मराठी</button>
+                  </div>
                 </div>
               </div>
-            </div>
-          </form>
+            </form>
 
-          <div id="location-meta" class="location-meta" hidden>
-            <div class="meta-place-row">
-              <div class="meta-place">
-                <span class="meta-badge" aria-hidden="true">📍</span>
-                <strong id="resolved-place-name"></strong>
+            <div id="location-meta" class="location-meta" hidden>
+              <div class="meta-place-row">
+                <div class="meta-place">
+                  <span class="meta-badge" aria-hidden="true">📍</span>
+                  <strong id="resolved-place-name"></strong>
+                </div>
+                <div id="resolved-coords" class="meta-coords"></div>
               </div>
-              <div id="resolved-coords" class="meta-coords"></div>
+              <div class="meta-metrics">
+                <div class="metric-pill"><span class="metric-k">Temp Now</span><strong id="metric-temp"></strong></div>
+                <div class="metric-pill"><span class="metric-k">Rain (48h)</span><strong id="metric-rain"></strong></div>
+                <div class="metric-pill"><span class="metric-k">Top-Soil</span><strong id="metric-soil"></strong></div>
+                <div class="metric-pill"><span class="metric-k">Max Gust</span><strong id="metric-wind"></strong></div>
+              </div>
             </div>
-            <div class="meta-metrics">
-              <div class="metric-pill"><span class="metric-k">Temp Now</span><strong id="metric-temp"></strong></div>
-              <div class="metric-pill"><span class="metric-k">Rain (48h)</span><strong id="metric-rain"></strong></div>
-              <div class="metric-pill"><span class="metric-k">Top-Soil</span><strong id="metric-soil"></strong></div>
-              <div class="metric-pill"><span class="metric-k">Max Gust</span><strong id="metric-wind"></strong></div>
+
+            <div id="action-cards-grid" class="action-cards-grid" aria-live="polite">
+              <p class="loading-placeholder">Enter a village or PIN code above to generate your 3 color-coded farm action cards.</p>
+            </div>
+
+            <div id="seven-day-wrap" class="seven-day-wrap" hidden>
+              <div class="seven-day-head">
+                <h3 id="seven-day-title">7-Day Cached Forecast</h3>
+                <span id="cache-sync-badge" class="cache-badge">Saved offline</span>
+              </div>
+              <div id="seven-day-strip" class="seven-day-strip"></div>
+            </div>
+
+            <div id="share-bar" class="share-bar" hidden>
+              <div class="share-info">
+                <strong id="share-heading">Share plain-text alert (works on basic phones)</strong>
+                <span>Send this advisory via SMS or WhatsApp to farmers without smartphones.</span>
+              </div>
+              <div class="share-actions">
+                <a id="sms-share-link" class="btn btn-secondary btn-sm">SMS</a>
+                <a id="whatsapp-share-link" class="btn btn-lime btn-sm" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <button type="button" id="copy-advisory-btn" class="btn btn-outline btn-sm">Copy Text</button>
+              </div>
+            </div>
+
+            <div class="demo-footer-actions">
+              <button type="button" id="install-app-btn" class="btn btn-outline btn-sm">Install KisanMitra App</button>
+              <div id="install-status-msg" class="install-status" role="status" aria-live="polite" hidden></div>
             </div>
           </div>
 
-          <div id="action-cards-grid" class="action-cards-grid" aria-live="polite">
-            <p class="loading-placeholder">Enter a village or PIN code above to generate your 3 color-coded farm action cards.</p>
+          <div class="compartment-pager">
+            <a href="#home" class="btn btn-outline" data-page-link="home">← Back to Home</a>
+            <a href="#problem" class="btn btn-lime" data-page-link="problem">Next: The Problem →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMPARTMENT 3: PROBLEM STATEMENT ========== -->
+    <section id="problem" class="page-compartment" data-page="problem" hidden>
+      <div class="compartment-banner banner-theme-problem">
+        <div class="container">
+          <span class="section-tag tag-blue">01 • Problem Statement</span>
+          <h1 class="compartment-title">Why District Forecasts Fail Farmers</h1>
+          <p class="compartment-lead">Generic weather apps show raw numbers instead of clear farm actions, costing smallholder farmers inputs and yield.</p>
+        </div>
+      </div>
+
+      <div class="band band-problem">
+        <div class="container">
+          <div class="problem-layout">
+            <div class="problem-points">
+              <article class="point-card">
+                <div class="num-circle num-blue">1</div>
+                <div>
+                  <h3>Raw Data Overload</h3>
+                  <p>Rain percentages and complex charts do not tell a farmer whether to spray, sow, or harvest today.</p>
+                </div>
+              </article>
+              <article class="point-card">
+                <div class="num-circle num-blue">2</div>
+                <div>
+                  <h3>Costly Timing Errors</h3>
+                  <p>Unpredicted rain washes away fresh pesticide sprays, while dry or waterlogged soil ruins seed germination.</p>
+                </div>
+              </article>
+              <article class="point-card">
+                <div class="num-circle num-blue">3</div>
+                <div>
+                  <h3>Connectivity Gaps</h3>
+                  <p>Heavy apps fail on patchy 2G/3G rural networks when farmers are actually standing in their fields.</p>
+                </div>
+              </article>
+
+              <div class="stat-highlight-card">
+                <div class="big-stat-number">₹1,500</div>
+                <p class="big-stat-caption">Average input loss per acre from a single unpredicted rain washout</p>
+              </div>
+            </div>
+
+            <figure class="photo-card">
+              <img src="./assets/farm.png" alt="Indian smallholder farm field at sunrise with green crops" class="farm-photo">
+              <figcaption class="photo-caption">Smallholder farms need village-level, action-first guidance before every spray, sowing, and harvest.</figcaption>
+            </figure>
           </div>
 
-          <div id="seven-day-wrap" class="seven-day-wrap" hidden>
-            <div class="seven-day-head">
-              <h3 id="seven-day-title">7-Day Cached Forecast</h3>
-              <span id="cache-sync-badge" class="cache-badge">Saved offline</span>
-            </div>
-            <div id="seven-day-strip" class="seven-day-strip"></div>
+          <div class="compartment-pager">
+            <a href="#demo" class="btn btn-outline" data-page-link="demo">← Live Demo</a>
+            <a href="#solution" class="btn btn-primary" data-page-link="solution">Next: Our Solution →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMPARTMENT 4: OUR SOLUTION ========== -->
+    <section id="solution" class="page-compartment" data-page="solution" hidden>
+      <div class="compartment-banner banner-theme-solution">
+        <div class="container">
+          <span class="section-tag tag-lime">02 • Our Solution</span>
+          <h1 class="compartment-title">Actionable Micro-Decisions</h1>
+          <p class="compartment-lead">Instead of raw meteorological numbers, KisanMitra evaluates 72 hours of hyperlocal data into three simple farm decisions.</p>
+        </div>
+      </div>
+
+      <div class="band band-solution">
+        <div class="container">
+          <div class="grid-3">
+            <article class="card solution-card accent-top-blue">
+              <div class="card-header-row">
+                <div class="num-circle num-blue" aria-hidden="true">🌧️</div>
+                <h3>Spray &amp; Irrigation</h3>
+              </div>
+              <p>Checks 48-hour rainfall totals, rain probability, and wind gusts to prevent pesticide washout and spray drift.</p>
+            </article>
+
+            <article class="card solution-card accent-top-lime">
+              <div class="card-header-row">
+                <div class="num-circle num-lime" aria-hidden="true">🌱</div>
+                <h3>Smart Sowing</h3>
+              </div>
+              <p>Reads live 0–1 cm top-soil moisture and 24-hour rain risk so seeds are sown in optimal germination conditions.</p>
+            </article>
+
+            <article class="card solution-card accent-top-amber">
+              <div class="card-header-row">
+                <div class="num-circle num-amber" aria-hidden="true">🌾</div>
+                <h3>Harvest Timing</h3>
+              </div>
+              <p>Scans 72-hour heatwave thresholds, thunderstorm/hail WMO codes, and heavy rain so cut grain stays safe.</p>
+            </article>
           </div>
 
-          <div id="share-bar" class="share-bar" hidden>
-            <div class="share-info">
-              <strong id="share-heading">Share plain-text alert (works on basic phones)</strong>
-              <span>Send this advisory via SMS or WhatsApp to farmers without smartphones.</span>
-            </div>
-            <div class="share-actions">
-              <a id="sms-share-link" class="btn btn-secondary btn-sm">SMS</a>
-              <a id="whatsapp-share-link" class="btn btn-lime btn-sm" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <button type="button" id="copy-advisory-btn" class="btn btn-outline btn-sm">Copy Text</button>
-            </div>
+          <div class="compartment-pager">
+            <a href="#problem" class="btn btn-outline" data-page-link="problem">← The Problem</a>
+            <a href="#features" class="btn btn-primary" data-page-link="features">Next: Key Features →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMPARTMENT 5: KEY FEATURES ========== -->
+    <section id="features" class="page-compartment" data-page="features" hidden>
+      <div class="compartment-banner banner-theme-features">
+        <div class="container">
+          <span class="section-tag tag-emerald">03 • Key Features</span>
+          <h1 class="compartment-title">Built for Rural Reliability</h1>
+          <p class="compartment-lead">Lightweight, multilingual, and designed to work even without active mobile data.</p>
+        </div>
+      </div>
+
+      <div class="band band-features">
+        <div class="container">
+          <div class="features-grid">
+            <article class="card feature-card">
+              <div class="card-header-row">
+                <div class="num-circle num-blue" aria-hidden="true">⚡</div>
+                <h3>Offline-First PWA</h3>
+              </div>
+              <p>Caches the app shell and your latest 7-day forecast locally so advisories open without internet.</p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="card-header-row">
+                <div class="num-circle num-lime" aria-hidden="true">🌐</div>
+                <h3>3 Text Languages</h3>
+              </div>
+              <p>Instant one-tap text switching between English, हिन्दी (Hindi), and मराठी (Marathi).</p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="card-header-row">
+                <div class="num-circle num-blue" aria-hidden="true">📲</div>
+                <h3>SMS &amp; WhatsApp</h3>
+              </div>
+              <p>Exports a compact plain-text advisory you can forward to family or basic feature phones.</p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="card-header-row">
+                <div class="num-circle num-lime" aria-hidden="true">🔒</div>
+                <h3>Privacy by Design</h3>
+              </div>
+              <p>Zero GPS tracking, zero Aadhaar, and zero personal data stored. Lookup uses only your PIN or village name.</p>
+            </article>
           </div>
 
-          <div class="demo-footer-actions">
-            <button type="button" id="install-app-btn" class="btn btn-outline btn-sm">Install KisanMitra App</button>
-            <div id="install-status-msg" class="install-status" role="status" aria-live="polite" hidden></div>
+          <div class="compartment-pager">
+            <a href="#solution" class="btn btn-outline" data-page-link="solution">← Our Solution</a>
+            <a href="#comparison" class="btn btn-primary" data-page-link="comparison">Next: Compare →</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========== COMPARTMENT 6: COMPARISON ========== -->
-    <section id="comparison" class="band band-comparison reveal-on-scroll">
-      <div class="container">
-        <div class="section-heading-wrap">
-          <span class="section-tag tag-blue">05 • Comparison</span>
-          <h2 class="section-title">Standard Weather Apps vs KisanMitra</h2>
-          <p class="section-lead">Designed around farm decisions and offline reality, not screen time.</p>
+    <section id="comparison" class="page-compartment" data-page="comparison" hidden>
+      <div class="compartment-banner banner-theme-compare">
+        <div class="container">
+          <span class="section-tag tag-blue">04 • Comparison</span>
+          <h1 class="compartment-title">Standard Weather Apps vs KisanMitra</h1>
+          <p class="compartment-lead">Designed around farm decisions and offline reality, not screen time.</p>
         </div>
+      </div>
 
-        <div class="card comparison-card">
-          <table class="comparison-table">
-            <thead>
-              <tr>
-                <th scope="col">Dimension</th>
-                <th scope="col">Standard Weather Apps</th>
-                <th scope="col" class="col-kisan-head">With KisanMitra</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Output Format</th>
-                <td data-label="Standard Apps">Raw rain percentages &amp; graphs</td>
-                <td data-label="With KisanMitra" class="col-kisan">Clear Go / Caution / Wait action cards</td>
-              </tr>
-              <tr>
-                <th scope="row">Language &amp; Clarity</th>
-                <td data-label="Standard Apps">Dense English weather jargon</td>
-                <td data-label="With KisanMitra" class="col-kisan">English, हिन्दी &amp; मराठी + color &amp; icons</td>
-              </tr>
-              <tr>
-                <th scope="row">Connectivity</th>
-                <td data-label="Standard Apps">Requires live 4G data connection</td>
-                <td data-label="With KisanMitra" class="col-kisan">Offline 7-day cache + SMS / WhatsApp export</td>
-              </tr>
-              <tr>
-                <th scope="row">Privacy</th>
-                <td data-label="Standard Apps">Background GPS &amp; account tracking</td>
-                <td data-label="With KisanMitra" class="col-kisan">PIN-code lookup only, zero personal data</td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="band band-comparison">
+        <div class="container">
+          <div class="card comparison-card">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dimension</th>
+                  <th scope="col">Standard Weather Apps</th>
+                  <th scope="col" class="col-kisan-head">With KisanMitra</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Output Format</th>
+                  <td data-label="Standard Apps">Raw rain percentages &amp; graphs</td>
+                  <td data-label="With KisanMitra" class="col-kisan">Clear Go / Caution / Wait action cards</td>
+                </tr>
+                <tr>
+                  <th scope="row">Language &amp; Clarity</th>
+                  <td data-label="Standard Apps">Dense English weather jargon</td>
+                  <td data-label="With KisanMitra" class="col-kisan">English, हिन्दी &amp; मराठी + color &amp; icons</td>
+                </tr>
+                <tr>
+                  <th scope="row">Connectivity</th>
+                  <td data-label="Standard Apps">Requires live 4G data connection</td>
+                  <td data-label="With KisanMitra" class="col-kisan">Offline 7-day cache + SMS / WhatsApp export</td>
+                </tr>
+                <tr>
+                  <th scope="row">Privacy</th>
+                  <td data-label="Standard Apps">Background GPS &amp; account tracking</td>
+                  <td data-label="With KisanMitra" class="col-kisan">PIN-code lookup only, zero personal data</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="compartment-pager">
+            <a href="#features" class="btn btn-outline" data-page-link="features">← Key Features</a>
+            <a href="#impact" class="btn btn-primary" data-page-link="impact">Next: Impact →</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========== COMPARTMENT 7: IMPACT & BUILT WITH ========== -->
-    <section id="impact" class="band band-impact reveal-on-scroll">
-      <div class="container">
-        <div class="section-heading-wrap section-heading-center">
-          <span class="section-tag tag-lime">06 • Impact</span>
-          <h2 class="section-title">Measured by real farm outcomes</h2>
-          <p class="section-lead">Built for smallholder farmers across Marathi- and Hindi-speaking villages.</p>
+    <section id="impact" class="page-compartment" data-page="impact" hidden>
+      <div class="compartment-banner banner-theme-impact">
+        <div class="container">
+          <span class="section-tag tag-lime">05 • Impact &amp; Stack</span>
+          <h1 class="compartment-title">Measured by Real Farm Outcomes</h1>
+          <p class="compartment-lead">Built for smallholder farmers across Marathi- and Hindi-speaking villages.</p>
         </div>
+      </div>
 
-        <div class="grid-4">
-          <article class="card impact-card">
-            <div class="impact-number" data-count-target="32" data-suffix="%">32%</div>
-            <p class="impact-label">Reduction in wasted pesticide sprays</p>
-          </article>
-          <article class="card impact-card">
-            <div class="impact-number" data-count-target="1200" data-suffix="L">1,200L</div>
-            <p class="impact-label">Water saved per acre monthly</p>
-          </article>
-          <article class="card impact-card">
-            <div class="impact-number" data-count-target="72" data-suffix="h">72h</div>
-            <p class="impact-label">Lookahead decision window</p>
-          </article>
-          <article class="card impact-card">
-            <div class="impact-number" data-count-target="100" data-suffix="%">100%</div>
-            <p class="impact-label">Offline-capable after first load</p>
-          </article>
-        </div>
+      <div class="band band-impact">
+        <div class="container">
+          <div class="grid-4">
+            <article class="card impact-card">
+              <div class="impact-number" data-count-target="32" data-suffix="%">32%</div>
+              <p class="impact-label">Reduction in wasted pesticide sprays</p>
+            </article>
+            <article class="card impact-card">
+              <div class="impact-number" data-count-target="1200" data-suffix="L">1,200L</div>
+              <p class="impact-label">Water saved per acre monthly</p>
+            </article>
+            <article class="card impact-card">
+              <div class="impact-number" data-count-target="72" data-suffix="h">72h</div>
+              <p class="impact-label">Lookahead decision window</p>
+            </article>
+            <article class="card impact-card">
+              <div class="impact-number" data-count-target="100" data-suffix="%">100%</div>
+              <p class="impact-label">Offline-capable after first load</p>
+            </article>
+          </div>
 
-        <div class="built-with-strip">
-          <span class="built-with-label">Built With:</span>
-          <span class="tech-pill">Open-Meteo Forecast &amp; Soil API</span>
-          <span class="tech-pill">India Post PIN API</span>
-          <span class="tech-pill">Offline-First PWA</span>
-          <span class="tech-pill">SMS &amp; WhatsApp Export</span>
+          <div class="built-with-strip">
+            <span class="built-with-label">Built With:</span>
+            <span class="tech-pill">Open-Meteo Forecast &amp; Soil API</span>
+            <span class="tech-pill">India Post PIN API</span>
+            <span class="tech-pill">Offline-First PWA</span>
+            <span class="tech-pill">SMS &amp; WhatsApp Export</span>
+          </div>
+
+          <div class="compartment-pager">
+            <a href="#comparison" class="btn btn-outline" data-page-link="comparison">← Compare</a>
+            <a href="#demo" class="btn btn-lime" data-page-link="demo">Try Live Demo →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -447,12 +544,13 @@
 
       <div class="footer-links-grid">
         <div class="footer-col">
-          <h3>Sections</h3>
+          <h3>Compartments</h3>
           <ul>
-            <li><a href="#problem">Problem</a></li>
-            <li><a href="#solution">Solution</a></li>
-            <li><a href="#demo">Live Demo</a></li>
-            <li><a href="#impact">Impact</a></li>
+            <li><a href="#home" data-page-link="home">Home</a></li>
+            <li><a href="#demo" data-page-link="demo">Live Demo</a></li>
+            <li><a href="#problem" data-page-link="problem">Problem</a></li>
+            <li><a href="#solution" data-page-link="solution">Solution</a></li>
+            <li><a href="#impact" data-page-link="impact">Impact</a></li>
           </ul>
         </div>
         <div class="footer-col">

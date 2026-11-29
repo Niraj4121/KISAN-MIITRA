@@ -942,10 +942,97 @@ function setupInstallButtons() {
   }
   if (els.heroInstallBtn) {
     els.heroInstallBtn.addEventListener('click', () => {
-      document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
+      switchCompartment('demo');
       handleInstallClick();
     });
   }
+}
+
+/* ==========================================================================
+   9B. COMPARTMENT ROUTING (Separate pages / compartments via hash & clicks)
+   ========================================================================== */
+const VALID_PAGES = ['home', 'demo', 'problem', 'solution', 'features', 'comparison', 'impact'];
+let impactAnimated = false;
+
+function animateImpactCounters() {
+  if (impactAnimated) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = document.querySelectorAll('.impact-number[data-count-target]');
+  if (reducedMotion) {
+    impactAnimated = true;
+    return;
+  }
+
+  counters.forEach((el) => {
+    const target = Number(el.dataset.countTarget || 0);
+    const suffix = el.dataset.suffix || '';
+    const duration = 800;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(target * eased);
+      el.textContent = `${val.toLocaleString('en-IN')}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  impactAnimated = true;
+}
+
+function switchCompartment(rawPage, updateHash = true) {
+  const page = VALID_PAGES.includes(rawPage) ? rawPage : 'home';
+  const sections = document.querySelectorAll('.page-compartment');
+  const navLinks = document.querySelectorAll('.nav-pill[data-page-link]');
+
+  sections.forEach((sec) => {
+    const isTarget = sec.dataset.page === page;
+    sec.hidden = !isTarget;
+    sec.classList.toggle('is-active', isTarget);
+  });
+
+  navLinks.forEach((link) => {
+    const isTarget = link.dataset.pageLink === page;
+    link.classList.toggle('active', isTarget);
+    if (isTarget) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  if (updateHash && window.location.hash !== `#${page}`) {
+    history.replaceState(null, '', `#${page}`);
+  }
+
+  if (page === 'impact') {
+    animateImpactCounters();
+  }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function setupCompartmentRouting() {
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-page-link]');
+    if (!trigger) return;
+    const targetPage = trigger.dataset.pageLink;
+    if (!targetPage) return;
+    event.preventDefault();
+    switchCompartment(targetPage, true);
+    if (targetPage === 'demo') {
+      setTimeout(() => els.input?.focus({ preventScroll: true }), 60);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const hashPage = window.location.hash.replace('#', '');
+    switchCompartment(hashPage || 'home', false);
+  });
+
+  const initialHash = window.location.hash.replace('#', '');
+  switchCompartment(initialHash || 'home', false);
 }
 
 function registerServiceWorker() {
@@ -1016,6 +1103,7 @@ function setupScrollRevealAndCounters() {
    ========================================================================== */
 function init() {
   registerServiceWorker();
+  setupCompartmentRouting();
   setupInstallButtons();
   setupScrollRevealAndCounters();
 
