@@ -1,0 +1,29 @@
+{
+  "name": "KisanMitra — Climate & Crop Decision Support",
+  "short_name": "KisanMitra",
+  "description": "Offline-first hyperlocal climate and crop decision support for smallholder farmers in English, Hindi, and Marathi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b3fa8",
+  "theme_color": "#0b3fa8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
